@@ -1,145 +1,140 @@
 {
- "addedAt": "2026-11-10T11:28:49.141Z",
+ "addedAt": "2026-11-16T13:28:36.965Z",
  "items": [
   {
-   "name": "PopcornMovies",
-   "url": "https://popcornmovies.st/",
-   "description": "Movies / TV / Anime / Auto-Next / 4K",
+   "name": "ShuttleTV",
+   "url": "https://shuttletv.pk/",
+   "description": "4K / Dual Audio / External Subs / Ad-Toggle",
    "category": "Movies & TV"
   },
   {
-   "name": "Miruro",
-   "url": "https://miruro.cx",
-   "description": "Hard Subs / Soft Subs / Dub / Auto-Next",
+   "name": "Re:ANIME",
+   "url": "https://reanime.cz/",
+   "description": "Sub / Dub / Auto-Next / Index",
    "category": "Anime"
   },
   {
-   "name": "KatDrama",
-   "url": "https://k-drama.in/",
-   "description": "TV / Movies",
-   "category": "Asian Drama"
-  },
-  {
-   "name": "TimStreams",
-   "url": "https://tim-streams.com/",
-   "description": "Live Events",
+   "name": "DaddyLive TV",
+   "url": "https://thedaddy.li/",
+   "description": "TV / Sports",
    "category": "Live TV & Sports"
   },
   {
-   "name": "Tiny Desk Concerts",
-   "url": "https://www.npr.org/series/tiny-desk-concerts/",
-   "description": "Intimate Concerts at NPR Headquarters / YouTube",
+   "name": "VyseTV",
+   "url": "https://vysetv.cc/",
+   "description": "Torrent Streaming App / Stremio Addon Support",
+   "category": "Torrents"
+  },
+  {
+   "name": "Limusic",
+   "url": "https://limusic.app/",
+   "description": "YouTube Music Client / Windows, macOS, Linux",
    "category": "Music & Audio"
   },
   {
-   "name": "calibre",
-   "url": "https://calibre-ebook.com/",
-   "description": "E-Reader Book Manager / Downloader / Libraries / Tools",
-   "category": "Books & Papers"
+   "name": "DanStore",
+   "url": "https://danstore.kavangi.co.ke/",
+   "description": "Microsoft Store WebUIs",
+   "category": "Software"
   },
   {
-   "name": "Kagane",
-   "url": "https://kagane.org/",
-   "category": "Manga & Comics"
-  },
-  {
-   "name": "Lutris",
-   "url": "https://lutris.net/",
-   "description": "Game Launcher / Linux",
-   "category": "Game Tools"
-  },
-  {
-   "name": "Cloudflare 1.1.1.1",
-   "url": "https://developers.cloudflare.com/1.1.1.1/ip-addresses/",
-   "category": "AdBlockers"
-  },
-  {
-   "name": "MP Manager",
-   "url": "https://github.com/AbdurazaaqMohammed/MP-Manager",
-   "description": "Merge Split APKs",
+   "name": "Orpheon",
+   "url": "https://github.com/kota-zo/Orpheon",
+   "description": "Spotify App / Warning",
    "category": "Android & iOS"
   },
   {
-   "name": "Fluxer",
-   "url": "https://fluxer.app/",
-   "description": "Communication Platform / Discord Alt / Servers / Bots / Servers / Bots / Tools / Resources, 2 / Windows, macOS, Linux, Web",
-   "category": "Web Tools"
+   "name": "Rayburst",
+   "url": "https://rayburst.pages.dev/",
+   "description": "Download Manager",
+   "category": "File Tools"
   },
   {
-   "name": "Inkscape",
-   "url": "https://inkscape.org/",
-   "description": "Drawing / Sketching / Windows, macOS, Linux",
+   "name": "Control Panel",
+   "url": "https://soitis.dev/control-panel-for-youtube",
+   "description": "YouTube Debloating / UI Controls",
+   "category": "Social Media"
+  },
+  {
+   "name": "Affinity",
+   "url": "https://www.affinity.studio/",
    "category": "Art & Assets"
   },
   {
-   "name": "Kenney",
-   "url": "https://www.kenney.nl/",
-   "description": "Free Game Assets",
-   "category": "Developer"
-  },
-  {
-   "name": "Gresham College",
-   "url": "https://www.gresham.ac.uk/",
-   "description": "Lectures / YouTube",
-   "category": "Education"
-  },
-  {
-   "name": "The Athletic",
-   "url": "https://www.nytimes.com/athletic/",
-   "description": "Sports News / Bypass Paywall / Mobile (search)",
+   "name": "Disroot",
+   "url": "https://disroot.org/en/services",
    "category": "Misc"
   },
   {
-   "name": "Atlantic",
-   "url": "https://atlantic.bz/",
-   "description": "Movies / TV / Anime / Auto-Next / 4K",
+   "name": "Q62",
+   "url": "https://q62flix.ws/",
+   "description": "1080p / Dual Audio / Popup + Redirect Free",
    "category": "Movies & TV"
   },
   {
-   "name": "Gotaku",
-   "url": "https://gotaku.to/",
-   "description": "Sub / Dub / Auto-Next",
-   "category": "Anime"
-  },
-  {
-   "name": "StreamFree",
-   "url": "https://strmfree.pk/",
+   "name": "StreamCorner",
+   "url": "https://strmcrnr.st/",
    "category": "Live TV & Sports"
   },
   {
-   "name": "Pocket Casts",
-   "url": "https://pocketcasts.com/",
-   "description": "Cross-Platform Podcast Player / Playlists / Playback Controls / Desktop App",
+   "name": "webtor",
+   "url": "https://webtor.io/",
+   "description": "Unlimited / Download Speed Limited / No Sign-Up / SDK / Self-Host",
+   "category": "Torrents"
+  },
+  {
+   "name": "The Cat Rave",
+   "url": "https://thecatrave.com/selector",
+   "description": "Random DJ Sets / Genre & Channel Filters / YouTube",
    "category": "Music & Audio"
   },
   {
-   "name": "Suwayomi",
-   "url": "https://github.com/Suwayomi",
-   "description": "Manga Reader / Extensions, 2 / Desktop",
-   "category": "Books & Papers"
-  },
-  {
-   "name": "Toonkotsu",
-   "url": "https://toonkotsu.com/",
-   "category": "Manga & Comics"
-  },
-  {
-   "name": "MobyGames",
-   "url": "https://www.mobygames.com/",
-   "description": "Game Release Histories / Developer Credits / Cover Art / API",
-   "category": "Game Tools"
-  },
-  {
-   "name": "Quad9",
-   "url": "https://quad9.net/",
-   "description": "Malware, Phishing, Spyware & Botnet DNS Protection",
-   "category": "AdBlockers"
-  },
-  {
-   "name": "Valenced",
-   "url": "https://valenced.app/",
-   "description": "Modded Discord Clients",
+   "name": "Nuvio",
+   "url": "https://github.com/NuvioMedia/NuvioMobile",
+   "description": "Movies / TV / Tools / Plugins / Guides",
    "category": "Android & iOS"
+  },
+  {
+   "name": "PressPlay",
+   "url": "https://pressplayz.top/",
+   "description": "1080p / External Subs",
+   "category": "Movies & TV"
+  },
+  {
+   "name": "VyseTV",
+   "url": "https://vysetv.cc/",
+   "description": "Movies / TV / Anime",
+   "category": "Android & iOS"
+  },
+  {
+   "name": "arc018",
+   "url": "https://arc018.stream/",
+   "description": "1080p / Popup + Redirect Free",
+   "category": "Movies & TV"
+  },
+  {
+   "name": "wBlock",
+   "url": "https://skula.me/project/wblock/",
+   "description": "Safari Adblocker",
+   "category": "Android & iOS"
+  },
+  {
+   "name": "Primeshows",
+   "url": "https://www.primeshows.org/",
+   "description": "9 Sources / Ad-Toggle",
+   "category": "Movies & TV"
+  },
+  {
+   "name": "4KHDHub",
+   "url": "https://4khdhub.one/",
+   "description": "Movies / TV / 4K / HEVC",
+   "category": "Movies & TV"
+  },
+  {
+   "name": "VyseTV",
+   "url": "https://vysetv.cc/",
+   "description": "Streaming App / Windows, macOS, Linux",
+   "category": "Movies & TV"
   }
  ]
 }
