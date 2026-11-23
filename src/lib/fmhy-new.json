@@ -1,140 +1,146 @@
 {
- "addedAt": "2026-11-16T13:28:36.965Z",
+ "addedAt": "2026-11-23T15:49:15.713Z",
  "items": [
   {
-   "name": "ShuttleTV",
-   "url": "https://shuttletv.pk/",
+   "name": "Vivarium",
+   "url": "https://vivarium.st/",
    "description": "4K / Dual Audio / External Subs / Ad-Toggle",
    "category": "Movies & TV"
   },
   {
-   "name": "Re:ANIME",
-   "url": "https://reanime.cz/",
-   "description": "Sub / Dub / Auto-Next / Index",
+   "name": "KotoPlay",
+   "url": "https://kotoplay.to/",
+   "description": "Sub / Dub / Auto-Next / Backups, 2",
    "category": "Anime"
   },
   {
-   "name": "DaddyLive TV",
-   "url": "https://thedaddy.li/",
-   "description": "TV / Sports",
+   "name": "StreamSports99",
+   "url": "https://sstreamsports99.is/live-tv",
+   "description": "TV / Sports / Bypass Blocks",
    "category": "Live TV & Sports"
   },
   {
-   "name": "VyseTV",
-   "url": "https://vysetv.cc/",
-   "description": "Torrent Streaming App / Stremio Addon Support",
+   "name": "qui",
+   "url": "https://getqui.com/",
+   "description": "Alt WebUIs",
    "category": "Torrents"
   },
   {
-   "name": "Limusic",
-   "url": "https://limusic.app/",
-   "description": "YouTube Music Client / Windows, macOS, Linux",
-   "category": "Music & Audio"
+   "name": "cobalt",
+   "url": "https://cobalt.directory/",
+   "description": "Multi-Site / Online / Instances",
+   "category": "Video Tools"
   },
   {
-   "name": "DanStore",
-   "url": "https://danstore.kavangi.co.ke/",
-   "description": "Microsoft Store WebUIs",
+   "name": "GameBounty",
+   "url": "https://gamebounty.st/",
+   "description": "Download / Pre-installed / Achievements",
+   "category": "Games"
+  },
+  {
+   "name": "GN-Math",
+   "url": "https://gn-math.dev/",
+   "description": "Browser Games / Ports / use Adblocker",
+   "category": "Browser Games"
+  },
+  {
+   "name": "Apollo",
+   "url": "https://github.com/ClassicOldSong/Apollo",
+   "description": "Remote Server for Moonlight / Mobile",
+   "category": "Game Tools"
+  },
+  {
+   "name": "Apollo",
+   "url": "https://github.com/ClassicOldSong/Apollo",
+   "description": "Remote Server for Moonlight / Windows, macOS, Linux",
    "category": "Software"
   },
   {
-   "name": "Orpheon",
-   "url": "https://github.com/kota-zo/Orpheon",
-   "description": "Spotify App / Warning",
+   "name": "OPNsense",
+   "url": "https://opnsense.org/",
+   "description": "Firewall",
+   "category": "Privacy"
+  },
+  {
+   "name": "QUIK",
+   "url": "https://github.com/quik-sms/quik",
+   "description": "Stock Messaging App Replacement",
    "category": "Android & iOS"
   },
   {
-   "name": "Rayburst",
-   "url": "https://rayburst.pages.dev/",
-   "description": "Download Manager",
-   "category": "File Tools"
-  },
-  {
-   "name": "Control Panel",
-   "url": "https://soitis.dev/control-panel-for-youtube",
-   "description": "YouTube Debloating / UI Controls",
+   "name": "Nitter",
+   "url": "https://nr.evilasswebsite.com/",
+   "description": "X.com Frontends / Viewers",
    "category": "Social Media"
   },
   {
-   "name": "Affinity",
-   "url": "https://www.affinity.studio/",
+   "name": "AmbientCG",
+   "url": "https://ambientcg.com/",
+   "description": "Textures",
    "category": "Art & Assets"
   },
   {
-   "name": "Disroot",
-   "url": "https://disroot.org/en/services",
-   "category": "Misc"
+   "name": "Museo",
+   "url": "https://museo.app/",
+   "description": "Art Collections / Public-Domain Image Search",
+   "category": "Education"
   },
   {
-   "name": "Q62",
-   "url": "https://q62flix.ws/",
-   "description": "1080p / Dual Audio / Popup + Redirect Free",
+   "name": "7Movies",
+   "url": "https://7movies.ws/",
+   "description": "4K / Dual Audio / External Subs / Ad-Toggle",
    "category": "Movies & TV"
   },
   {
-   "name": "StreamCorner",
-   "url": "https://strmcrnr.st/",
+   "name": "Gotaku",
+   "url": "https://gotaku.to//",
+   "description": "Sub / Dub / Auto-Next",
+   "category": "Anime"
+  },
+  {
+   "name": "StreamSports99",
+   "url": "https://streamsports99.is",
    "category": "Live TV & Sports"
   },
   {
-   "name": "webtor",
-   "url": "https://webtor.io/",
-   "description": "Unlimited / Download Speed Limited / No Sign-Up / SDK / Self-Host",
-   "category": "Torrents"
+   "name": "Cybrox",
+   "url": "https://cybrox.pro/",
+   "description": "Multi-Site / Online",
+   "category": "Video Tools"
   },
   {
-   "name": "The Cat Rave",
-   "url": "https://thecatrave.com/selector",
-   "description": "Random DJ Sets / Genre & Channel Filters / YouTube",
-   "category": "Music & Audio"
+   "name": "Faugus Launcher",
+   "url": "https://github.com/Faugus/faugus-launcher",
+   "description": "Game Launcher / Linux",
+   "category": "Game Tools"
   },
   {
-   "name": "Nuvio",
-   "url": "https://github.com/NuvioMedia/NuvioMobile",
-   "description": "Movies / TV / Tools / Plugins / Guides",
+   "name": "Magisk",
+   "url": "https://github.com/topjohnwu/Magisk",
    "category": "Android & iOS"
   },
   {
-   "name": "PressPlay",
-   "url": "https://pressplayz.top/",
-   "description": "1080p / External Subs",
+   "name": "Falcon BMS",
+   "url": "https://www.falcon-bms.com/",
+   "description": "Falcon 4.0 Modernization Project / Companion / Manuals / YouTube",
+   "category": "Education"
+  },
+  {
+   "name": "SweetFox",
+   "url": "https://sweetfox.st/",
+   "description": "4K / Dual Audio / External Subs / Ad-Toggle",
    "category": "Movies & TV"
   },
   {
-   "name": "VyseTV",
-   "url": "https://vysetv.cc/",
-   "description": "Movies / TV / Anime",
-   "category": "Android & iOS"
+   "name": "Anidap",
+   "url": "https://anidap.lol",
+   "description": "Sub / Dub / Auto-Next",
+   "category": "Anime"
   },
   {
-   "name": "arc018",
-   "url": "https://arc018.stream/",
-   "description": "1080p / Popup + Redirect Free",
-   "category": "Movies & TV"
-  },
-  {
-   "name": "wBlock",
-   "url": "https://skula.me/project/wblock/",
-   "description": "Safari Adblocker",
-   "category": "Android & iOS"
-  },
-  {
-   "name": "Primeshows",
-   "url": "https://www.primeshows.org/",
-   "description": "9 Sources / Ad-Toggle",
-   "category": "Movies & TV"
-  },
-  {
-   "name": "4KHDHub",
-   "url": "https://4khdhub.one/",
-   "description": "Movies / TV / 4K / HEVC",
-   "category": "Movies & TV"
-  },
-  {
-   "name": "VyseTV",
-   "url": "https://vysetv.cc/",
-   "description": "Streaming App / Windows, macOS, Linux",
-   "category": "Movies & TV"
+   "name": "DaddyLive",
+   "url": "https://dlhd.st/",
+   "category": "Live TV & Sports"
   }
  ]
 }
