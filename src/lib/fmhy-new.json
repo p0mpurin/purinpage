@@ -1,146 +1,119 @@
 {
- "addedAt": "2026-11-23T15:49:15.713Z",
+ "addedAt": "2026-11-30T16:43:47.113Z",
  "items": [
   {
-   "name": "Vivarium",
-   "url": "https://vivarium.st/",
-   "description": "4K / Dual Audio / External Subs / Ad-Toggle",
-   "category": "Movies & TV"
-  },
-  {
-   "name": "KotoPlay",
-   "url": "https://kotoplay.to/",
-   "description": "Sub / Dub / Auto-Next / Backups, 2",
-   "category": "Anime"
-  },
-  {
-   "name": "StreamSports99",
-   "url": "https://sstreamsports99.is/live-tv",
-   "description": "TV / Sports / Bypass Blocks",
-   "category": "Live TV & Sports"
-  },
-  {
-   "name": "qui",
-   "url": "https://getqui.com/",
-   "description": "Alt WebUIs",
-   "category": "Torrents"
-  },
-  {
-   "name": "cobalt",
-   "url": "https://cobalt.directory/",
-   "description": "Multi-Site / Online / Instances",
-   "category": "Video Tools"
-  },
-  {
-   "name": "GameBounty",
-   "url": "https://gamebounty.st/",
-   "description": "Download / Pre-installed / Achievements",
-   "category": "Games"
-  },
-  {
-   "name": "GN-Math",
-   "url": "https://gn-math.dev/",
-   "description": "Browser Games / Ports / use Adblocker",
-   "category": "Browser Games"
-  },
-  {
-   "name": "Apollo",
-   "url": "https://github.com/ClassicOldSong/Apollo",
-   "description": "Remote Server for Moonlight / Mobile",
-   "category": "Game Tools"
-  },
-  {
-   "name": "Apollo",
-   "url": "https://github.com/ClassicOldSong/Apollo",
-   "description": "Remote Server for Moonlight / Windows, macOS, Linux",
-   "category": "Software"
-  },
-  {
-   "name": "OPNsense",
-   "url": "https://opnsense.org/",
-   "description": "Firewall",
-   "category": "Privacy"
-  },
-  {
-   "name": "QUIK",
-   "url": "https://github.com/quik-sms/quik",
-   "description": "Stock Messaging App Replacement",
-   "category": "Android & iOS"
-  },
-  {
-   "name": "Nitter",
-   "url": "https://nr.evilasswebsite.com/",
-   "description": "X.com Frontends / Viewers",
-   "category": "Social Media"
-  },
-  {
-   "name": "AmbientCG",
-   "url": "https://ambientcg.com/",
-   "description": "Textures",
-   "category": "Art & Assets"
-  },
-  {
-   "name": "Museo",
-   "url": "https://museo.app/",
-   "description": "Art Collections / Public-Domain Image Search",
-   "category": "Education"
-  },
-  {
-   "name": "7Movies",
-   "url": "https://7movies.ws/",
+   "name": "Vumeto",
+   "url": "https://vumeto.live/",
    "description": "4K / Dual Audio / External Subs / Ad-Toggle",
    "category": "Movies & TV"
   },
   {
    "name": "Gotaku",
-   "url": "https://gotaku.to//",
+   "url": "https://gotaku.to/",
    "description": "Sub / Dub / Auto-Next",
    "category": "Anime"
   },
   {
+   "name": "DramaHQ",
+   "url": "https://dramahq.tv/",
+   "description": "TV / Movies",
+   "category": "Asian Drama"
+  },
+  {
    "name": "StreamSports99",
-   "url": "https://streamsports99.is",
+   "url": "https://streamsports99.is/live-tv",
+   "description": "TV / Sports / Bypass Blocks",
    "category": "Live TV & Sports"
   },
   {
-   "name": "Cybrox",
-   "url": "https://cybrox.pro/",
-   "description": "Multi-Site / Online",
-   "category": "Video Tools"
+   "name": "SeaDex",
+   "url": "https://seadex.moe/",
+   "description": "Anime Video Quality Guide / Docs",
+   "category": "Torrents"
   },
   {
-   "name": "Faugus Launcher",
-   "url": "https://github.com/Faugus/faugus-launcher",
-   "description": "Game Launcher / Linux",
-   "category": "Game Tools"
+   "name": "ytm-rs",
+   "url": "https://grapedjuice.github.io/ytm-rs/",
+   "description": "YouTube Music Client / Windows, macOS, Linux",
+   "category": "Music & Audio"
   },
   {
-   "name": "Magisk",
-   "url": "https://github.com/topjohnwu/Magisk",
+   "name": "Is It Safe to Download?",
+   "url": "https://rentry.co/is-it-safe-to-download",
+   "description": "Guide to Verifying Links & Files Safely",
+   "category": "Privacy"
+  },
+  {
+   "name": "DeepSeek",
+   "url": "https://chat.deepseek.com/",
+   "description": "DeepSeek V4.1 Flash 1017 / Sign-Up",
+   "category": "AI"
+  },
+  {
+   "name": "Metrolist",
+   "url": "https://metrolist.cc/",
+   "description": "YouTube Music Player",
    "category": "Android & iOS"
   },
   {
-   "name": "Falcon BMS",
-   "url": "https://www.falcon-bms.com/",
-   "description": "Falcon 4.0 Modernization Project / Companion / Manuals / YouTube",
-   "category": "Education"
+   "name": "Nitter",
+   "url": "https://funkstelle.hoffnungfuerdiezukunft.net/",
+   "description": "X.com Frontends / Viewers",
+   "category": "Social Media"
   },
   {
-   "name": "SweetFox",
-   "url": "https://sweetfox.st/",
+   "name": "Difford's Guide",
+   "url": "https://www.diffordsguide.com/",
+   "description": "Cocktail Recipe Guide",
+   "category": "Misc"
+  },
+  {
+   "name": "Catflix",
+   "url": "https://catflix.mov/",
+   "description": "4K / External Subs / Ad-Toggle",
+   "category": "Movies & TV"
+  },
+  {
+   "name": "Ani.pm",
+   "url": "https://anipm.pk/",
+   "description": "Sub / Dub",
+   "category": "Anime"
+  },
+  {
+   "name": "raincord",
+   "url": "https://www.raincord.dev/",
+   "description": "Modded Discord Clients",
+   "category": "Android & iOS"
+  },
+  {
+   "name": "BingeBang",
+   "url": "https://bingebang.sx/",
+   "description": "4K / External Subs / Popup + Redirect Free",
+   "category": "Movies & TV"
+  },
+  {
+   "name": "WeebTube",
+   "url": "https://weebtube.cc/",
+   "description": "Sub / Dub / Auto-Next",
+   "category": "Anime"
+  },
+  {
+   "name": "Basement",
+   "url": "https://basement.rest/",
    "description": "4K / Dual Audio / External Subs / Ad-Toggle",
    "category": "Movies & TV"
   },
   {
-   "name": "Anidap",
-   "url": "https://anidap.lol",
-   "description": "Sub / Dub / Auto-Next",
-   "category": "Anime"
+   "name": "1Waves",
+   "url": "http://1waves.gd/",
+   "description": "8 Sources / Popup + Redirect Free / 4K Note",
+   "category": "Movies & TV"
   },
   {
-   "name": "DaddyLive",
-   "url": "https://dlhd.st/",
-   "category": "Live TV & Sports"
+   "name": "AniCine",
+   "url": "https://anicine.live/",
+   "description": "11 Sources / Popup + Redirect Free",
+   "category": "Movies & TV"
   }
  ]
 }
