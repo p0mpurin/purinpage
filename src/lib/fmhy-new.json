@@ -1,118 +1,148 @@
 {
- "addedAt": "2026-11-30T16:43:47.113Z",
+ "addedAt": "2026-12-04T22:36:26.107Z",
  "items": [
   {
-   "name": "Vumeto",
-   "url": "https://vumeto.live/",
+   "name": "CineLite",
+   "url": "https://cinelite.st/",
+   "description": "4K / Dual Audio / Ad-Toggle",
+   "category": "Movies & TV"
+  },
+  {
+   "name": "ynoTV",
+   "url": "https://tbeezy.github.io/ynotvdoc/",
+   "description": "IPTV Player / Windows / Docs",
+   "category": "Live TV & Sports"
+  },
+  {
+   "name": "Prowlarr",
+   "url": "https://prowlarr.com/",
+   "description": "Autodownload Torrents",
+   "category": "Torrents"
+  },
+  {
+   "name": "LosslessCut",
+   "url": "https://losslesscut.app/",
+   "description": "Video Editor / Windows, macOS, Linux",
+   "category": "Video Tools"
+  },
+  {
+   "name": "iFixIt",
+   "url": "https://www.ifixit.com/",
+   "description": "Repair Manuals",
+   "category": "Books & Papers"
+  },
+  {
+   "name": "Nightcap",
+   "url": "https://coderdayton.github.io/nightcap/",
+   "description": "Roblox on Linux / Vinegar (Studio Only)",
+   "category": "Game Tools"
+  },
+  {
+   "name": "Tencent AI Studio",
+   "url": "https://aistudio.tencent.ai/",
+   "description": "Hy4 / Unlimited / Sign-Up",
+   "category": "AI"
+  },
+  {
+   "name": "Pano Scrobbler",
+   "url": "https://kawaiidango.github.io/pano-scrobbler/",
+   "description": "Android Scrobbler",
+   "category": "Android & iOS"
+  },
+  {
+   "name": "MarkSnip",
+   "url": "https://github.com/DhruvParikh1/MarkSnip",
+   "description": "Site to Markdown Tools",
+   "category": "Web Tools"
+  },
+  {
+   "name": "LibRedirect",
+   "url": "https://libredirect.manerakai.com/",
+   "description": "Frontend Redirect Extensions",
+   "category": "Social Media"
+  },
+  {
+   "name": "Text Grab",
+   "url": "https://textgrab.net/",
+   "description": "Minimal OCR Tool / Windows",
+   "category": "Art & Assets"
+  },
+  {
+   "name": "Xed-Editor",
+   "url": "https://xed-editor.app/",
+   "description": "Android Code Editor",
+   "category": "Developer"
+  },
+  {
+   "name": "moanatv",
+   "url": "https://moanatv.lfmx.app/beta",
    "description": "4K / Dual Audio / External Subs / Ad-Toggle",
    "category": "Movies & TV"
   },
   {
-   "name": "Gotaku",
-   "url": "https://gotaku.to/",
-   "description": "Sub / Dub / Auto-Next",
-   "category": "Anime"
+   "name": "UndertaleModTool",
+   "url": "https://underminersteam.github.io/",
+   "description": "Datamining / Modding Tool",
+   "category": "Game Tools"
   },
   {
-   "name": "DramaHQ",
-   "url": "https://dramahq.tv/",
-   "description": "TV / Movies",
-   "category": "Asian Drama"
-  },
-  {
-   "name": "StreamSports99",
-   "url": "https://streamsports99.is/live-tv",
-   "description": "TV / Sports / Bypass Blocks",
-   "category": "Live TV & Sports"
-  },
-  {
-   "name": "SeaDex",
-   "url": "https://seadex.moe/",
-   "description": "Anime Video Quality Guide / Docs",
-   "category": "Torrents"
-  },
-  {
-   "name": "ytm-rs",
-   "url": "https://grapedjuice.github.io/ytm-rs/",
-   "description": "YouTube Music Client / Windows, macOS, Linux",
-   "category": "Music & Audio"
-  },
-  {
-   "name": "Is It Safe to Download?",
-   "url": "https://rentry.co/is-it-safe-to-download",
-   "description": "Guide to Verifying Links & Files Safely",
-   "category": "Privacy"
-  },
-  {
-   "name": "DeepSeek",
-   "url": "https://chat.deepseek.com/",
-   "description": "DeepSeek V4.1 Flash 1017 / Sign-Up",
+   "name": "WebDev Arena",
+   "url": "https://arena.ai/leaderboard/code/webdev",
+   "description": "Web Development AI Leaderboard / Benchmarks",
    "category": "AI"
   },
   {
-   "name": "Metrolist",
-   "url": "https://metrolist.cc/",
-   "description": "YouTube Music Player",
+   "name": "mpvEx",
+   "url": "https://mpvex.vercel.app/",
+   "description": "Free Open Source Video Players",
    "category": "Android & iOS"
   },
   {
    "name": "Nitter",
-   "url": "https://funkstelle.hoffnungfuerdiezukunft.net/",
+   "url": "https://tw1tter.com/",
    "description": "X.com Frontends / Viewers",
    "category": "Social Media"
   },
   {
-   "name": "Difford's Guide",
-   "url": "https://www.diffordsguide.com/",
-   "description": "Cocktail Recipe Guide",
-   "category": "Misc"
-  },
-  {
-   "name": "Catflix",
-   "url": "https://catflix.mov/",
-   "description": "4K / External Subs / Ad-Toggle",
+   "name": "Sleepy",
+   "url": "https://sleepy.lat/",
+   "description": "4K / External Subs / Pop up + Redirect Free",
    "category": "Movies & TV"
   },
   {
-   "name": "Ani.pm",
-   "url": "https://anipm.pk/",
-   "description": "Sub / Dub",
-   "category": "Anime"
+   "name": "NightLight",
+   "url": "https://nightlight.gg/",
+   "description": "Community Stats / Match Tracking / Icon Packs",
+   "category": "Game Tools"
   },
   {
-   "name": "raincord",
-   "url": "https://www.raincord.dev/",
-   "description": "Modded Discord Clients",
+   "name": "Vals AI",
+   "url": "https://www.vals.ai/",
+   "description": "AI Leaderboards / Real-World Benchmarks / Coding",
+   "category": "AI"
+  },
+  {
+   "name": "PipePipe",
+   "url": "https://pipepipe.dev/",
+   "description": "Ad-Free YouTube / Peertube / media.ccc.de / BiliBili / NikoNiko / SponsorBlock / ReturnYTDislikes / Converter / Plugins",
    "category": "Android & iOS"
   },
   {
-   "name": "BingeBang",
-   "url": "https://bingebang.sx/",
-   "description": "4K / External Subs / Popup + Redirect Free",
+   "name": "EE3",
+   "url": "https://ee3.me/",
+   "description": "1080p / Pop up + Redirect Free / Invite Codes: mpgh or 1hack / Requires Sign-Up",
    "category": "Movies & TV"
   },
   {
-   "name": "WeebTube",
-   "url": "https://weebtube.cc/",
-   "description": "Sub / Dub / Auto-Next",
-   "category": "Anime"
+   "name": "Otzdarva",
+   "url": "https://otzdarva.com/",
+   "description": "Guides / Builds / Tier Lists / Character Info",
+   "category": "Game Tools"
   },
   {
-   "name": "Basement",
-   "url": "https://basement.rest/",
-   "description": "4K / Dual Audio / External Subs / Ad-Toggle",
-   "category": "Movies & TV"
-  },
-  {
-   "name": "1Waves",
-   "url": "http://1waves.gd/",
-   "description": "8 Sources / Popup + Redirect Free / 4K Note",
-   "category": "Movies & TV"
-  },
-  {
-   "name": "AniCine",
-   "url": "https://anicine.live/",
-   "description": "11 Sources / Popup + Redirect Free",
+   "name": "Bikiniflix",
+   "url": "https://bikiniflix.xyz/",
+   "description": "1080p / Dual Audio / External Subtitles / Popup + Redirect Free",
    "category": "Movies & TV"
   }
  ]

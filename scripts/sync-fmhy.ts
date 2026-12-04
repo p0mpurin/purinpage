@@ -177,6 +177,13 @@ async function main() {
   const seen = new Map<string, Set<string>>();
   const unmapped = new Set<string>();
 
+  // Links the last health check confirmed dead stay out, even while FMHY still lists them.
+  const healthFile = join(__dirname, "..", "src", "lib", "link-health.json");
+  const deadUrls = new Set<string>(
+    existsSync(healthFile) ? (JSON.parse(readFileSync(healthFile, "utf8")).dead ?? []) : [],
+  );
+  let skippedDead = 0;
+
   for (const page of PAGES) {
     const md = await loadPage(page, fromDir);
     let h1 = "";
@@ -193,6 +200,10 @@ async function main() {
       }
       const entry = parseEntry(line);
       if (!entry) continue;
+      if (deadUrls.has(entry.url)) {
+        skippedDead++;
+        continue;
+      }
 
       const slug = matchRule(page, h1, h2);
       if (!slug) {
@@ -265,6 +276,7 @@ async function main() {
   if (unmapped.size) {
     console.warn(`\nUnmapped sections (add a rule in RULES):\n  ${[...unmapped].join("\n  ")}`);
   }
+  if (skippedDead) console.log(`Skipped ${skippedDead} links the health check marked dead`);
   console.log(`\nWrote ${total} links to ${OUT_FILE}`);
 }
 
