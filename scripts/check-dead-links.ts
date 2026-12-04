@@ -10,9 +10,9 @@
  * JSON report:             npm run check-links -- --json
  */
 
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { categoryLinks } from "../src/lib/links";
+import { allCategoryLinks as categoryLinks } from "../src/lib/links";
 
 const TIMEOUT_MS = 22_000;
 const CONCURRENCY = 16;
@@ -295,20 +295,43 @@ async function run(): Promise<void> {
   // Timeouts and TLS hiccups are too flaky (especially from CI) to call a site dead.
   const confident = (reason: string) =>
     reason === "dns_failure" || reason === "connection_refused" || reason === "HTTP 404" || reason === "HTTP 410";
+  // Sites go down for a day now and then, so one failed check only earns a strike.
+  // A link counts as dead after failing STRIKES_TO_DEAD checks in a row; any success clears it.
+  const healthPath = join(process.cwd(), "src", "lib", "link-health.json");
+  const STRIKES_TO_DEAD = 2;
+  let previousStrikes: Record<string, number> = {};
+  try {
+    const prev = JSON.parse(readFileSync(healthPath, "utf-8"));
+    previousStrikes = prev.strikes ?? Object.fromEntries((prev.dead ?? []).map((u: string) => [u, STRIKES_TO_DEAD]));
+  } catch {
+    /* first run */
+  }
+  const strikes: Record<string, number> = {};
   const deadUrls = new Set<string>();
   const unsureUrls = new Set<string>();
   for (const [url, o] of byUrl) {
-    if (o.kind === "dead" && confident(o.reason)) deadUrls.add(url);
-    else if (o.kind !== "ok") unsureUrls.add(url);
+    if (o.kind === "dead" && confident(o.reason)) {
+      strikes[url] = (previousStrikes[url] ?? 0) + 1;
+      if (strikes[url] >= STRIKES_TO_DEAD) deadUrls.add(url);
+      else unsureUrls.add(url);
+    } else if (o.kind !== "ok") {
+      unsureUrls.add(url);
+    }
   }
   if (process.argv.includes("--write-health")) {
-    const healthPath = join(process.cwd(), "src", "lib", "link-health.json");
+    const sortedStrikes = Object.fromEntries(Object.entries(strikes).sort(([a], [b]) => a.localeCompare(b)));
     writeFileSync(
       healthPath,
-      JSON.stringify({ checkedAt: new Date().toISOString(), dead: [...deadUrls].sort(), unsure: [...unsureUrls].sort() }, null, 1),
+      JSON.stringify(
+        { checkedAt: new Date().toISOString(), dead: [...deadUrls].sort(), unsure: [...unsureUrls].sort(), strikes: sortedStrikes },
+        null,
+        1
+      ),
       "utf-8"
     );
-    console.log(`Wrote ${healthPath} (${deadUrls.size} dead, ${unsureUrls.size} unsure)`);
+    console.log(
+      `Wrote ${healthPath} (${deadUrls.size} dead, ${Object.keys(strikes).length - deadUrls.size} on their first strike, ${unsureUrls.size} unsure)`
+    );
   }
 
   if (jsonMode) {

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Anton, Archivo, JetBrains_Mono, Newsreader, Noto_Serif_JP } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
@@ -10,9 +10,23 @@ const newsreader = Newsreader({ style: ["normal", "italic"], subsets: ["latin"],
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono" });
 const notoSerifJp = Noto_Serif_JP({ weight: "900", preload: false, variable: "--font-noto-serif-jp" });
 
+const DESCRIPTION = "A personal link vault: hand-picked sites plus FMHY's starred picks.";
+
 export const metadata: Metadata = {
   title: "WIRED/SYS",
-  description: "collection of my tools and useful links",
+  description: DESCRIPTION,
+  applicationName: "WIRED/SYS",
+  openGraph: { type: "website", siteName: "WIRED/SYS", title: "WIRED/SYS: Free Media Vault", description: DESCRIPTION },
+  twitter: { card: "summary_large_image" },
+  appleWebApp: { capable: true, title: "WIRED/SYS", statusBarStyle: "default" },
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f1f0ec" },
+    { media: "(prefers-color-scheme: dark)", color: "#111013" },
+  ],
 };
 
 // Runs before first paint so the saved Day / Night edition never flashes the wrong colours.

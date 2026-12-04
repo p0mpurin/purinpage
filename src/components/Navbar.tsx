@@ -9,6 +9,7 @@ import dynamic from "next/dynamic";
 import { TransitionSettler } from "@/components/zine/transition";
 import { useFavoritesSync } from "@/lib/favorites-sync";
 import { resetAuthGate } from "@/lib/use-auth-gate";
+import { useInstall } from "@/lib/use-install";
 import { CloseIcon, MenuIcon, MoonIcon, SearchIcon, SunIcon } from "@/components/zine/icons";
 
 // The search index holds every link, so it only downloads when search is first opened.
@@ -35,6 +36,8 @@ export default function Navbar() {
   const edition = useSyncExternalStore(subscribeEdition, getEdition, () => "day" as const);
 
   useFavoritesSync();
+  const install = useInstall();
+  const [iosHelp, setIosHelp] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
   const closeSearch = useCallback(() => setSearchOpen(false), []);
@@ -140,6 +143,30 @@ export default function Navbar() {
             Profile
             <small>個人</small>
           </Link>
+          {install.kind === "prompt" && (
+            <button
+              type="button"
+              onClick={() => {
+                closeMenu();
+                void install.install();
+              }}
+            >
+              Install app
+              <small>アプリ</small>
+            </button>
+          )}
+          {install.kind === "ios" && (
+            <button type="button" onClick={() => setIosHelp((open) => !open)} aria-expanded={iosHelp}>
+              Install app
+              <small>アプリ</small>
+            </button>
+          )}
+          {install.kind === "ios" && iosHelp && (
+            <p className="z-menu-note">
+              In Safari, tap the Share button, then <b>Add to Home Screen</b>. WIRED/SYS then opens full screen like an
+              app.
+            </p>
+          )}
           <button type="button" onClick={handleLogout}>
             Exit
             <small>sign out</small>

@@ -139,6 +139,7 @@ export const fmhyLinks: Record<string, LinkItem[]> = {
     ],
     "asian-drama": [
         { name: "DramaHQ", url: "https://dramahq.tv/", section: "Drama Streaming", description: "TV / Movies" },
+        { name: "GoPlay", url: "https://goplay.su/", section: "Drama Streaming", description: "TV / Movies" },
     ],
     "streaming": [
         { name: "NTV", url: "https://ntv.st/", section: "Live TV", description: "TV / Sports / Aggregator" },

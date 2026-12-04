@@ -1,10 +1,12 @@
 name: Refresh links
 
-# Every Monday: pull FMHY's current starred picks, re-check which links respond,
+# Twice a month: pull FMHY's current starred picks, re-check which links respond,
 # and commit the result so the site redeploys with fresh data.
+# A link is only removed after failing two checks in a row (about two weeks),
+# so a site that is briefly down stays listed.
 on:
   schedule:
-    - cron: "0 5 * * 1"
+    - cron: "0 5 1,15 * *"
   workflow_dispatch:
 
 permissions:
@@ -42,6 +44,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nothing changed."
           else
-            git commit -m "chore(links): weekly FMHY sync and health check"
+            git commit -m "chore(links): FMHY sync and health check"
             git push
           fi

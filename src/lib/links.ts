@@ -1,4 +1,5 @@
 import { fmhyLinks } from "./fmhy-links";
+import linkHealth from "./link-health.json";
 
 export interface LinkItem {
     name: string;
@@ -350,9 +351,6 @@ const baseCategories: Record<string, CategoryData> = {
         links: [
             { name: "Proton VPN", url: "https://protonvpn.com/", icon: bulletIcon },
             { name: "Surfshark VPN", url: "https://surfshark.com/", icon: bulletIcon },
-            { name: "ExpressVPN", url: "https://www.expressvpn.com/", icon: bulletIcon },
-            { name: "CyberGhost VPN", url: "https://www.cyberghostvpn.com/", icon: bulletIcon },
-            { name: "Private Internet Access VPN", url: "https://www.privateinternetaccess.com/", icon: bulletIcon },
             { name: "VeePN", url: "https://veepn.com/", icon: bulletIcon },
         ],
     },
@@ -466,6 +464,17 @@ function mergeCategory(slug: string, base: CategoryData): CategoryData {
     return { ...base, links: [...manual, ...extra] };
 }
 
-export const categoryLinks: Record<string, CategoryData> = Object.fromEntries(
+/** Every link, dead or alive: the health check reads this so a site that comes back is noticed. */
+export const allCategoryLinks: Record<string, CategoryData> = Object.fromEntries(
     Object.entries(baseCategories).map(([slug, data]) => [slug, mergeCategory(slug, data)]),
+);
+
+// Links that failed the health check twice in a row are left off the site.
+const deadUrls = new Set<string>(linkHealth.dead);
+
+export const categoryLinks: Record<string, CategoryData> = Object.fromEntries(
+    Object.entries(allCategoryLinks).map(([slug, data]) => [
+        slug,
+        { ...data, links: data.links.filter((l) => !deadUrls.has(l.url)) },
+    ]),
 );

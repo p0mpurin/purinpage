@@ -1,9 +1,7 @@
 {
- "checkedAt": "2026-12-04T22:37:42.165Z",
+ "checkedAt": "2026-12-04T22:48:36.638Z",
  "dead": [
-  "https://67movies.net/",
-  "https://goplay.su/",
-  "https://streamvaults.ru/"
+  "https://goplay.su/"
  ],
  "unsure": [
   "http://opbible7nans45sg33cbyeiwqmlp5fu7lklu6jd6f3mivrjeqadco5yd.onion/",
@@ -29,6 +27,7 @@
   "https://batcave.biz/",
   "https://beforeiplay.com/",
   "https://book-prize-index.vercel.app/",
+  "https://bstsrs.in/",
   "https://bt.etree.org/",
   "https://bulbapedia.bulbagarden.net/wiki/Main_Page",
   "https://chat.together.ai/",
@@ -79,7 +78,6 @@
   "https://gidd.io/",
   "https://gitlab.gnome.org/GNOME/baobab",
   "https://glitchwave.com/",
-  "https://google.com/aimode",
   "https://hardcover.app/",
   "https://itch.io/games/new-and-popular/featured/free",
   "https://jperm.net/",
@@ -134,6 +132,7 @@
   "https://rateyourmusic.com/charts/",
   "https://repair.wiki/",
   "https://retroachievements.org/",
+  "https://retrogametalk.com/",
   "https://ridomovies.su/",
   "https://ridomovies.tv/",
   "https://ripper.store/",
@@ -263,5 +262,8 @@
   "https://www.zdoom.org/downloads",
   "https://z-lib.gd/",
   "https://zetmoon.live/"
- ]
+ ],
+ "strikes": {
+  "https://goplay.su/": 3
+ }
 }

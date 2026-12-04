@@ -175,6 +175,8 @@ html[data-edition="night"] { color-scheme: dark; }
 .z-menu button small { font: 500 11px var(--mono); letter-spacing: 0.12em; color: var(--hot); }
 .z-menu a[aria-current="page"] { color: var(--hot); }
 @keyframes drop { from { translate: 0 -12px; opacity: 0; } }
+.z-menu-note { margin: 0; padding: 12px 0 14px; border-bottom: 1px solid var(--rule); font: 16px/1.45 var(--serif); color: var(--ink2); }
+.z-menu-note b { color: var(--ink); }
 
 .z-notice {
   margin: 0;

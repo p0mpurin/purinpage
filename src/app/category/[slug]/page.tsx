@@ -14,10 +14,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const category = categorySummaries.find((c) => c.slug === slug);
   if (!category) return {};
-  return {
-    title: `${category.title} · WIRED/SYS`,
-    description: `${category.tagline}. ${category.count} links.`,
-  };
+  const title = `${category.title} · WIRED/SYS`;
+  const description = `${category.tagline}. ${category.count} links.`;
+  return { title, description, openGraph: { title, description }, twitter: { title, description } };
 }
 
 export default async function CategoryPage({ params }: PageProps) {
