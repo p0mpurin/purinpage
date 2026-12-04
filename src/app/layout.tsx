@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Anton, Archivo, JetBrains_Mono, Newsreader, Noto_Serif_JP } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import ServiceWorker from "@/components/zine/ServiceWorker";
 import { EDITION_STORAGE_KEY } from "@/lib/edition";
 
 const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton" });
@@ -48,6 +49,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         <Navbar />
+        <ServiceWorker />
         {children}
       </body>
     </html>

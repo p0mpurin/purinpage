@@ -235,24 +235,28 @@ export default function ToolsPage() {
           deck="Small fixes for subtitles, links, magnets and blocked sites. Everything runs in your browser except the DNS check."
         />
 
-        <div className="z-tabs" role="tablist" aria-label="Tools">
-          {TABS.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={activeTab === tab.id}
-              onClick={() => setActiveTab(tab.id)}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+        <div className="c-layout t-layout">
+          <nav className="c-chips" role="tablist" aria-label="Tools">
+            {TABS.map((tab, i) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={activeTab === tab.id}
+                className={activeTab === tab.id ? "on" : undefined}
+                onClick={() => setActiveTab(tab.id)}
+              >
+                {tab.label}
+                <span>{String(i + 1).padStart(2, "0")}</span>
+              </button>
+            ))}
+          </nav>
+          <div className="c-main">
 
         {activeTab === "subtitles" && (
           <section className="z-panel" role="tabpanel">
             <header>
-              <span className="c-no">SRT + VTT</span>
+              <span className="c-no">CH.01 · SRT + VTT</span>
               <h2>Subtitle fixer</h2>
               <p>Shift out-of-sync timing, strip gambling and watermark ads, and convert between SRT and VTT.</p>
             </header>
@@ -341,7 +345,7 @@ export default function ToolsPage() {
         {activeTab === "cleaner" && (
           <section className="z-panel" role="tabpanel">
             <header>
-              <span className="c-no">40+ TRACKERS</span>
+              <span className="c-no">CH.02 · 40+ TRACKERS</span>
               <h2>Link cleaner</h2>
               <p>Paste a messy link. Tracking tags, affiliate IDs and redirect wrappers are removed as you type.</p>
             </header>
@@ -375,7 +379,7 @@ export default function ToolsPage() {
         {activeTab === "torrent" && (
           <section className="z-panel" role="tabpanel">
             <header>
-              <span className="c-no">P2P</span>
+              <span className="c-no">CH.03 · P2P</span>
               <h2>Magnet inspector</h2>
               <p>See a magnet link&apos;s name and hash, then open it in a browser player or a debrid service.</p>
             </header>
@@ -429,7 +433,7 @@ export default function ToolsPage() {
         {activeTab === "doh" && (
           <section className="z-panel" role="tabpanel">
             <header>
-              <span className="c-no">DNS OVER HTTPS</span>
+              <span className="c-no">CH.04 · DNS OVER HTTPS</span>
               <h2>Blocked site check</h2>
               <p>
                 Find out whether your internet provider is blocking a site by looking it up through Cloudflare, Google,
@@ -490,6 +494,8 @@ export default function ToolsPage() {
             )}
           </section>
         )}
+          </div>
+        </div>
 
         <Link href="/" className="z-foot-link">
           ← Contents

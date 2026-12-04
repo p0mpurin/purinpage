@@ -4,6 +4,7 @@ import { useSyncExternalStore, type CSSProperties } from "react";
 import type { CategorySummary } from "@/lib/catalog";
 import { EMPTY_FAVORITES, getFavoritesSnapshot, subscribeFavorites } from "@/lib/favorites";
 import fresh from "@/lib/fmhy-new.json";
+import { clearRecent, EMPTY_RECENT, getRecentSnapshot, subscribeRecent } from "@/lib/recent";
 import { useAuthGate } from "@/lib/use-auth-gate";
 import LinkRow from "./LinkRow";
 import { TLink } from "./transition";
@@ -23,6 +24,7 @@ const freshData = fresh as { addedAt: string | null; items: FreshLink[] };
 export default function HomeClient({ categories }: { categories: CategorySummary[] }) {
   const loading = useAuthGate();
   const favorites = useSyncExternalStore(subscribeFavorites, getFavoritesSnapshot, () => EMPTY_FAVORITES);
+  const recent = useSyncExternalStore(subscribeRecent, getRecentSnapshot, () => EMPTY_RECENT);
   useZineFx(loading ? "loading" : "home");
 
   if (loading) {
@@ -91,6 +93,22 @@ export default function HomeClient({ categories }: { categories: CategorySummary
             </div>
           </div>
         </div>
+
+        {recent.length > 0 && (
+          <section className="z-recent z-pad">
+            <h2 className="z-h">
+              <span>最近</span>Recently opened
+              <button type="button" className="z-link-btn" onClick={clearRecent}>
+                Clear
+              </button>
+            </h2>
+            <ul className="c-list">
+              {recent.map((link) => (
+                <LinkRow key={link.url} link={link} />
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section className="z-feat">
           <h2 className="z-h z-pad">

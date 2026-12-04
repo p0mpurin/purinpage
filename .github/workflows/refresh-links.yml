@@ -36,6 +36,11 @@ jobs:
       - name: Check link health
         run: npm run check-health
 
+      - name: Re-check unsure links in a real browser
+        run: |
+          npx playwright install --with-deps chromium
+          npm run check-unsure
+
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"

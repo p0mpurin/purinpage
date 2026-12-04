@@ -9,6 +9,7 @@
     "lint": "eslint",
     "check-links": "tsx scripts/check-dead-links.ts",
     "check-health": "tsx scripts/check-dead-links.ts --write-health",
+    "check-unsure": "tsx scripts/check-unsure.ts",
     "sync-fmhy": "tsx scripts/sync-fmhy.ts"
   },
   "dependencies": {
@@ -29,6 +30,7 @@
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.1.4",
+    "playwright": "^1.49.1",
     "tsx": "^4.21.0",
     "typescript": "^5"
   }

@@ -300,9 +300,12 @@ async function run(): Promise<void> {
   const healthPath = join(process.cwd(), "src", "lib", "link-health.json");
   const STRIKES_TO_DEAD = 2;
   let previousStrikes: Record<string, number> = {};
+  // Links a real browser opened last time (see check-unsure.ts); kept until that pass re-runs.
+  let previousBrowserOk: string[] = [];
   try {
     const prev = JSON.parse(readFileSync(healthPath, "utf-8"));
     previousStrikes = prev.strikes ?? Object.fromEntries((prev.dead ?? []).map((u: string) => [u, STRIKES_TO_DEAD]));
+    previousBrowserOk = prev.browserOk ?? [];
   } catch {
     /* first run */
   }
@@ -323,7 +326,13 @@ async function run(): Promise<void> {
     writeFileSync(
       healthPath,
       JSON.stringify(
-        { checkedAt: new Date().toISOString(), dead: [...deadUrls].sort(), unsure: [...unsureUrls].sort(), strikes: sortedStrikes },
+        {
+          checkedAt: new Date().toISOString(),
+          dead: [...deadUrls].sort(),
+          unsure: [...unsureUrls].sort(),
+          strikes: sortedStrikes,
+          browserOk: previousBrowserOk.filter((u) => unsureUrls.has(u)).sort(),
+        },
         null,
         1
       ),
