@@ -60,7 +60,7 @@ export default function CategoryClient({ category, links, prev, next }: Category
           `${l.name} ${l.description ?? ""} ${l.section ?? ""} ${l.url}`.toLowerCase().includes(q),
         )
       : allLinks;
-    const picksTitle = isFavorites ? "Your starred links" : "Editor's Picks";
+    const picksTitle = isFavorites ? "Your starred links" : "Hand-picked";
     const map = new Map<string, Chapter>();
     let n = 0;
     for (const link of filtered) {

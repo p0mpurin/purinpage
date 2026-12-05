@@ -302,10 +302,13 @@ async function run(): Promise<void> {
   let previousStrikes: Record<string, number> = {};
   // Links a real browser opened last time (see check-unsure.ts); kept until that pass re-runs.
   let previousBrowserOk: string[] = [];
+  // Strikes the browser pass gave hand-picked links (parked, empty, server down); kept as they are.
+  let previousBrowserStrikes: Record<string, number> = {};
   try {
     const prev = JSON.parse(readFileSync(healthPath, "utf-8"));
     previousStrikes = prev.strikes ?? Object.fromEntries((prev.dead ?? []).map((u: string) => [u, STRIKES_TO_DEAD]));
     previousBrowserOk = prev.browserOk ?? [];
+    previousBrowserStrikes = prev.browserStrikes ?? {};
   } catch {
     /* first run */
   }
@@ -321,6 +324,9 @@ async function run(): Promise<void> {
       unsureUrls.add(url);
     }
   }
+  for (const [url, n] of Object.entries(previousBrowserStrikes)) {
+    if (n >= STRIKES_TO_DEAD) deadUrls.add(url);
+  }
   if (process.argv.includes("--write-health")) {
     const sortedStrikes = Object.fromEntries(Object.entries(strikes).sort(([a], [b]) => a.localeCompare(b)));
     writeFileSync(
@@ -332,6 +338,7 @@ async function run(): Promise<void> {
           unsure: [...unsureUrls].sort(),
           strikes: sortedStrikes,
           browserOk: previousBrowserOk.filter((u) => unsureUrls.has(u)).sort(),
+          browserStrikes: previousBrowserStrikes,
         },
         null,
         1
