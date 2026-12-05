@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type TouchEvent } from "react";
 import type { CategorySummary } from "@/lib/catalog";
 import type { LinkItem } from "@/lib/links";
@@ -8,6 +8,7 @@ import {
   addCustomFavorite,
   EMPTY_FAVORITES,
   getFavoritesSnapshot,
+  saveFavorites,
   subscribeFavorites,
 } from "@/lib/favorites";
 import { useAuthGate } from "@/lib/use-auth-gate";
@@ -39,7 +40,9 @@ export default function CategoryClient({ category, links, prev, next }: Category
   const router = useRouter();
   const loading = useAuthGate();
   const favorites = useSyncExternalStore(subscribeFavorites, getFavoritesSnapshot, () => EMPTY_FAVORITES);
-  const [query, setQuery] = useState("");
+  // Opened from global search with ?q=…: start with that search filled in.
+  const searchParams = useSearchParams();
+  const [query, setQuery] = useState(() => searchParams.get("q") ?? "");
   const [picksOpen, setPicksOpen] = useState(false);
   const [activeId, setActiveId] = useState("");
   const [customName, setCustomName] = useState("");
@@ -121,6 +124,50 @@ export default function CategoryClient({ category, links, prev, next }: Category
     addCustomFavorite(customName, customUrl);
     setCustomName("");
     setCustomUrl("");
+  };
+
+  // Favorites backup: a plain JSON file you can keep or move to another browser.
+  const importRef = useRef<HTMLInputElement>(null);
+  const [backupNote, setBackupNote] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const exportFavorites = () => {
+    const file = new Blob(
+      [JSON.stringify({ app: "wired-sys", kind: "favorites", exportedAt: new Date().toISOString(), items: favorites }, null, 2)],
+      { type: "application/json" },
+    );
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(file);
+    a.download = `wired-sys-favorites-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    setBackupNote({ ok: true, text: `Saved ${favorites.length} ${favorites.length === 1 ? "favorite" : "favorites"} to a file.` });
+  };
+
+  const importFavorites = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      const items: unknown[] = Array.isArray(data) ? data : Array.isArray(data?.items) ? data.items : [];
+      const valid = items.filter(
+        (i): i is LinkItem =>
+          !!i && typeof (i as LinkItem).name === "string" && typeof (i as LinkItem).url === "string" &&
+          /^https?:\/\//i.test((i as LinkItem).url),
+      );
+      if (!valid.length) throw new Error("no links");
+      const known = new Set(favorites.map((f) => f.url.toLowerCase()));
+      const added = valid.filter((i) => !known.has(i.url.toLowerCase()));
+      saveFavorites([...favorites, ...added.map(({ name, url, description }) => ({ name, url, description }))]);
+      setBackupNote({
+        ok: true,
+        text: added.length
+          ? `Added ${added.length} ${added.length === 1 ? "favorite" : "favorites"} (${valid.length - added.length} already saved).`
+          : "All of those are already saved.",
+      });
+    } catch {
+      setBackupNote({ ok: false, text: "That file isn't a WIRED/SYS favorites backup." });
+    }
   };
 
   // Swipe sideways to turn to the previous / next category (not inside scrollable rows or fields)
@@ -262,6 +309,24 @@ export default function CategoryClient({ category, links, prev, next }: Category
                 />
                 <button type="submit">Save link</button>
               </form>
+            )}
+
+            {isFavorites && (
+              <div className="c-backup">
+                <span>Backup</span>
+                <button type="button" className="z-btn ghost small" onClick={exportFavorites} disabled={!favorites.length}>
+                  Export file
+                </button>
+                <button type="button" className="z-btn ghost small" onClick={() => importRef.current?.click()}>
+                  Import file
+                </button>
+                <input ref={importRef} id="favorites-import" type="file" accept="application/json,.json" hidden onChange={importFavorites} />
+                {backupNote && (
+                  <small className={backupNote.ok ? "good" : "bad"} role="status">
+                    {backupNote.text}
+                  </small>
+                )}
+              </div>
             )}
 
             {chapters.map((ch) => {

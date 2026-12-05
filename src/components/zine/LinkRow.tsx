@@ -11,6 +11,24 @@ import { linkHealth } from "@/lib/link-health";
 import { addRecent } from "@/lib/recent";
 import type { LinkItem } from "@/lib/links";
 
+const REPORT_REPO = "p0mpurin/purinpage";
+
+/** A pre-filled "broken link" issue, used when the site can't file reports by itself. */
+function githubIssueUrl(link: LinkItem): string {
+  const params = new URLSearchParams({
+    labels: "broken-link",
+    title: `Broken link: ${link.name} (${link.url})`,
+    body: `Reported from the site's ⚑ button.
+
+- **Link:** ${link.url}
+- **Name:** ${link.name}
+
+What happens when you open it?
+`,
+  });
+  return `https://github.com/${REPORT_REPO}/issues/new?${params}`;
+}
+
 export function hostOf(url: string): string {
   try {
     return new URL(url).hostname.replace(/^www\./, "");
@@ -32,7 +50,7 @@ export default function LinkRow({ link, from, tracked = true }: LinkRowProps) {
   const starred = favorites.some((f) => f.url.toLowerCase() === link.url.toLowerCase());
   const health = linkHealth(link.url);
   const showDot = health === "dead" || (health === "ok" && tracked);
-  const [report, setReport] = useState<{ state: "idle" | "sending" | "sent" | "failed"; note?: string }>({
+  const [report, setReport] = useState<{ state: "idle" | "sending" | "sent" | "failed" | "manual"; note?: string }>({
     state: "idle",
   });
 
@@ -47,6 +65,8 @@ export default function LinkRow({ link, from, tracked = true }: LinkRowProps) {
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string; duplicate?: boolean };
       if (res.ok) setReport({ state: "sent", note: data.duplicate ? "Already reported, thanks" : "Reported, thanks" });
+      // Automatic reports aren't set up: let the visitor file it on GitHub themselves.
+      else if (res.status === 503) setReport({ state: "manual", note: "Tap ⚑ again to report it on GitHub" });
       else setReport({ state: "failed", note: data.error ?? "Couldn't send the report" });
     } catch {
       setReport({ state: "failed", note: "Couldn't send the report" });
@@ -84,7 +104,20 @@ export default function LinkRow({ link, from, tracked = true }: LinkRowProps) {
       >
         {starred ? "★" : "☆"}
       </button>
-      {tracked && (
+      {tracked && report.state === "manual" && (
+        <a
+          className="c-flag manual"
+          href={githubIssueUrl(link)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Report ${link.name} on GitHub`}
+          title="Report on GitHub"
+          onClick={() => setReport({ state: "sent", note: "Thanks, finish the report on GitHub" })}
+        >
+          ⚑
+        </a>
+      )}
+      {tracked && report.state !== "manual" && (
         <button
           type="button"
           className={`c-flag ${report.state}`}

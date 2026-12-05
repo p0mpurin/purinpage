@@ -407,6 +407,8 @@ html[data-edition="night"] { color-scheme: dark; }
 .c-flag:hover { color: var(--bad); }
 .c-flag.sent { color: var(--good); opacity: 1; }
 .c-flag.failed { color: var(--bad); opacity: 1; }
+.c-flag.manual { display: grid; place-items: center; color: var(--hot); opacity: 1; text-decoration: none; }
+.c-report-note.manual { color: var(--hot); }
 .c-flag:disabled { cursor: default; }
 .c-report-note { font: 600 10.5px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; }
 .c-report-note.sent { color: var(--good); }
@@ -420,6 +422,11 @@ html[data-edition="night"] { color-scheme: dark; }
 .c-add input { min-width: 0; border: 0; border-bottom: 1.5px solid var(--ink); background: none; color: var(--ink); font: 500 15px var(--sans); padding: 8px 2px; outline: 0; }
 .c-add input:focus { border-color: var(--hot); }
 .c-add button { justify-self: start; border: 0; background: var(--ink); color: var(--paper); font: 700 12px var(--sans); letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 18px; cursor: pointer; }
+.c-backup { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.c-backup > span { font: 600 10.5px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink2); margin-right: 4px; }
+.c-backup small { flex-basis: 100%; font: 600 12px var(--sans); }
+.c-backup small.good { color: var(--good); }
+.c-backup small.bad { color: var(--bad); }
 .c-next { display: grid; gap: 4px; margin-top: 40px; padding: 18px 0; border-top: 2px solid var(--ink); text-decoration: none; }
 .c-next small { font: 600 10.5px var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--hot); }
 .c-next b { font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1; text-transform: uppercase; transition: translate 0.3s; }
@@ -472,6 +479,7 @@ html[data-edition="night"] { color-scheme: dark; }
 .z-search-cats { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 16px; }
 .z-search-cats a { padding: 6px 12px; border: 1.5px solid var(--ink); border-radius: 99px; font: 600 12px var(--sans); text-decoration: none; }
 .z-search-cats a:hover { background: var(--ink); color: var(--paper); }
+.z-search-cats a span { margin-left: 6px; font: 500 10.5px var(--mono); color: var(--hot); }
 
 /* ---------------- Wider screens: magazine spreads ---------------- */
 @media (min-width: 900px) {

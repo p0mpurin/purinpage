@@ -6,13 +6,14 @@ import { categoryLinks, type LinkItem } from "@/lib/links";
 import LinkRow from "./LinkRow";
 import { CloseIcon } from "./icons";
 
-type Entry = { link: LinkItem; category: string; haystack: string };
+type Entry = { link: LinkItem; slug: string; category: string; haystack: string };
 
 const MAX_RESULTS = 80;
 
-const INDEX: Entry[] = Object.entries(categoryLinks).flatMap(([, c]) =>
+const INDEX: Entry[] = Object.entries(categoryLinks).flatMap(([slug, c]) =>
   c.links.map((link) => ({
     link,
+    slug,
     category: c.title,
     haystack: `${link.name} ${link.description ?? ""} ${link.section ?? ""} ${link.url}`.toLowerCase(),
   })),
@@ -55,11 +56,18 @@ export default function SearchOverlay({ onClose }: { onClose: () => void }) {
       hits.push({ ...entry, score });
     }
     hits.sort((a, b) => a.score - b.score);
-    return {
-      categories: CATEGORIES.filter(([, c]) => `${c.title} ${c.romaji} ${c.tagline}`.toLowerCase().includes(q)),
-      results: hits.slice(0, MAX_RESULTS),
-      total: hits.length,
-    };
+    // Where the matches live: categories with the most hits first, plus any whose name matches.
+    const perCategory = new Map<string, number>();
+    for (const h of hits) perCategory.set(h.slug, (perCategory.get(h.slug) ?? 0) + 1);
+    const categories = CATEGORIES.map(([slug, c]) => ({
+      slug,
+      title: c.title,
+      hits: perCategory.get(slug) ?? 0,
+      named: `${c.title} ${c.romaji} ${c.tagline}`.toLowerCase().includes(q),
+    }))
+      .filter((c) => c.hits > 0 || c.named)
+      .sort((a, b) => Number(b.named) - Number(a.named) || b.hits - a.hits);
+    return { categories, results: hits.slice(0, MAX_RESULTS), total: hits.length };
   }, [q]);
 
   return (
@@ -92,9 +100,14 @@ export default function SearchOverlay({ onClose }: { onClose: () => void }) {
           <>
             {categories.length > 0 && (
               <div className="z-search-cats">
-                {categories.map(([slug, c]) => (
-                  <Link key={slug} href={`/category/${slug}`} onClick={onClose}>
-                    {c.title} →
+                {categories.map((c) => (
+                  <Link
+                    key={c.slug}
+                    href={c.hits > 0 ? `/category/${c.slug}?q=${encodeURIComponent(query.trim())}` : `/category/${c.slug}`}
+                    onClick={onClose}
+                  >
+                    {c.title}
+                    {c.hits > 0 && <span>{c.hits}</span>} →
                   </Link>
                 ))}
               </div>
