@@ -37,7 +37,6 @@ const baseCategories: Record<string, CategoryData> = {
         tagline: "High-definition cinema streaming & TV archives",
         icon: "/icons/movies.jpg",
         links: [
-            { name: "Soap2Night", url: "https://hokejatv.com/movies.html", icon: bulletIcon },
             { name: "LookMovie", url: "https://www.lookmovie2.to/", icon: bulletIcon },
             { name: "Cineby", url: "https://www.cineby.gd/", icon: bulletIcon },
             { name: "HydraHD", url: "https://hydrahd.ru/", icon: bulletIcon },
